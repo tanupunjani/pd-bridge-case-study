@@ -1,6 +1,135 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // A muted three-scene Pexels montage, user-pausable and disabled for reduced motion.
+  const heroVideo = document.querySelector('#hero-video');
+  const bufferVideo = document.querySelector('#hero-video-buffer');
+  const motionToggle = document.querySelector('#hero-motion-toggle');
+  const sceneCaption = document.querySelector('#hero-scene-caption');
+  if (heroVideo && bufferVideo && motionToggle) {
+    const scenes = [
+      { src: 'assets/video/film-journal-7260651.mp4', caption: 'A quiet moment, held with care.' },
+      { src: 'assets/video/film-companionship-6815920.mp4', caption: 'The day is better shared.' },
+      { src: 'assets/video/film-appointment-6998086.mp4', caption: 'A conversation, at your pace.' }
+    ];
+    const players = [heroVideo, bufferVideo];
+    let activeVideo = heroVideo;
+    let standbyVideo = bufferVideo;
+    let currentScene = 0;
+    let userPaused = false;
+    let transitioning = false;
+    let cancelTransition = null;
+
+    const setMotionLabel = (isPlaying) => {
+      motionToggle.hidden = false;
+      motionToggle.textContent = isPlaying ? 'Pause moving image' : 'Play moving image';
+      motionToggle.setAttribute('aria-label', isPlaying ? 'Pause background video' : 'Play background video');
+    };
+    const resetStandby = (video) => {
+      video.pause();
+      video.classList.remove('is-playing');
+      video.removeAttribute('src');
+      video.preload = 'none';
+      video.load();
+    };
+    const stopTransition = (video) => {
+      video.removeEventListener('playing', startTransition);
+      video.removeEventListener('error', failTransition);
+      resetStandby(video);
+      transitioning = false;
+      cancelTransition = null;
+    };
+    let startTransition = () => {};
+    let failTransition = () => {};
+    const showPlaybackControl = () => setMotionLabel(false);
+
+    if (reduced) {
+      players.forEach((video) => { video.pause(); video.hidden = true; });
+      motionToggle.hidden = true;
+    } else {
+      const switchScene = () => {
+        if (transitioning || userPaused || activeVideo.paused) return;
+        transitioning = true;
+        const nextIndex = (currentScene + 1) % scenes.length;
+        const nextVideo = standbyVideo;
+        resetStandby(nextVideo);
+        nextVideo.preload = 'auto';
+        nextVideo.src = scenes[nextIndex].src;
+        nextVideo.load();
+        const previousVideo = activeVideo;
+        let completed = false;
+        startTransition = () => {
+          if (completed) return;
+          completed = true;
+          nextVideo.removeEventListener('playing', startTransition);
+          nextVideo.removeEventListener('error', failTransition);
+          nextVideo.classList.add('is-playing');
+          previousVideo.classList.remove('is-playing');
+          activeVideo = nextVideo;
+          standbyVideo = previousVideo;
+          currentScene = nextIndex;
+          if (sceneCaption) sceneCaption.textContent = scenes[currentScene].caption;
+          setMotionLabel(true);
+          cancelTransition = null;
+          window.setTimeout(() => {
+            previousVideo.pause();
+            previousVideo.removeAttribute('src');
+            previousVideo.preload = 'none';
+            previousVideo.load();
+            transitioning = false;
+          }, 1350);
+        };
+        failTransition = () => {
+          if (completed) return;
+          completed = true;
+          stopTransition(nextVideo);
+          showPlaybackControl();
+        };
+        cancelTransition = () => stopTransition(nextVideo);
+        nextVideo.addEventListener('playing', startTransition, { once: true });
+        nextVideo.addEventListener('error', failTransition, { once: true });
+        nextVideo.play().catch(failTransition);
+      };
+
+      players.forEach((video) => {
+        video.addEventListener('playing', () => {
+          if (video === activeVideo) {
+            video.classList.add('is-playing');
+            setMotionLabel(true);
+          }
+        });
+        video.addEventListener('timeupdate', () => {
+          if (video !== activeVideo || transitioning || video.paused || !Number.isFinite(video.duration)) return;
+          if (video.duration - video.currentTime <= 1.05) switchScene();
+        });
+        video.addEventListener('error', () => {
+          if (video === activeVideo) showPlaybackControl();
+        }, { once: true });
+      });
+
+      heroVideo.play().catch(showPlaybackControl);
+      motionToggle.addEventListener('click', () => {
+        if (userPaused) {
+          userPaused = false;
+          activeVideo.play().catch(showPlaybackControl);
+          return;
+        }
+        userPaused = true;
+        cancelTransition?.();
+        players.forEach((video) => video.pause());
+        setMotionLabel(false);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelTransition?.();
+          players.forEach((video) => video.pause());
+        } else if (!userPaused) {
+          activeVideo.play().catch(showPlaybackControl);
+        }
+      });
+    }
+  }
+
   // Mobile navigation is button-driven and closes after an in-page selection.
   const menuButton = document.querySelector('#menu-toggle');
   const nav = document.querySelector('#primary-nav');
@@ -29,6 +158,40 @@
       });
     }, { threshold: 0.13, rootMargin: '0px 0px -35px 0px' });
     revealItems.forEach((item) => revealObserver.observe(item));
+  }
+
+  // Scroll-linked transform tokens turn the sticky story cards into a layered perspective stack.
+  const storyCards = [...document.querySelectorAll('.story-stack-list .stack-card')];
+  if (!reduced && storyCards.length) {
+    let updatePending = false;
+    const updateStack = () => {
+      updatePending = false;
+      const compact = window.matchMedia('(max-width: 680px)').matches;
+      const stickyTop = compact ? 78 : 94;
+      const topStep = compact ? 5 : 7;
+      storyCards.forEach((card, index) => {
+        const target = stickyTop + index * topStep;
+        const rect = card.getBoundingClientRect();
+        const range = Math.max(1, Math.min(window.innerHeight * 0.72, target + card.offsetHeight * 0.42) - target);
+        const progress = Math.max(0, Math.min(1, (target + range - rect.top) / range));
+        const depth = storyCards.length - 1 - index;
+        const finalScale = 1 - depth * 0.003;
+        const finalRotateX = -1.7 + index * 0.15;
+        const finalRotateY = index % 2 === 0 ? -0.72 : 0.72;
+        card.style.setProperty('--stack-scale', (1 + (finalScale - 1) * progress).toFixed(3));
+        card.style.setProperty('--stack-rotate-x', `${(finalRotateX * progress).toFixed(2)}deg`);
+        card.style.setProperty('--stack-rotate-y', `${(finalRotateY * progress).toFixed(2)}deg`);
+        card.style.setProperty('--stack-lift', `${(-progress * (4 + index * 1.2)).toFixed(1)}px`);
+      });
+    };
+    const scheduleStackUpdate = () => {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(updateStack);
+    };
+    window.addEventListener('scroll', scheduleStackUpdate, { passive: true });
+    window.addEventListener('resize', scheduleStackUpdate, { passive: true });
+    scheduleStackUpdate();
   }
 
   // Folder tabs follow the WAI-ARIA tabs keyboard model.
@@ -150,7 +313,6 @@
 
   // Manual, circular perspective gallery. It never auto-rotates.
   const screens = [
-    { title: 'Home', src: 'assets/screenshots/home-synthetic.jpg', alt: 'Current app Home screenshot with synthetic examples.' },
     { title: 'Track', src: 'assets/screenshots/track-synthetic.jpg', alt: 'Current app Track screenshot with synthetic examples.' },
     { title: 'Insights', src: 'assets/screenshots/insights-synthetic.jpg', alt: 'Current app Insights screenshot with synthetic examples.' },
     { title: 'Visits', src: 'assets/screenshots/visits-synthetic.jpg', alt: 'Current app Visits screenshot with synthetic examples.' },
