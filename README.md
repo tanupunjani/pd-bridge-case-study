@@ -1,23 +1,19 @@
 # ParkinKind website
 
-This repository hosts ParkinKind's current product and engineering site, its published privacy and support pages, and a separate preview of the next visual design. The repository's historical `pd-bridge-case-study` name and GitHub Pages path remain in use to keep Apple-facing links working. ParkinKind is the consumer product name.
+This checkout contains the current public site and a separate visual preview. ParkinKind is the consumer product name. The historical repository name remains unchanged so existing links continue to work.
 
-- [Current site](https://tanupunjani.github.io/pd-bridge-case-study/)
-- [Current privacy policy](https://tanupunjani.github.io/pd-bridge-case-study/privacy.html)
-- [Current support page](https://tanupunjani.github.io/pd-bridge-case-study/support.html)
-- [Redesigned preview for review](https://tanupunjani.github.io/pd-bridge-case-study/preview/parkinkind-2026-12-03/)
+- [Current website](https://parkinkind.com/)
+- [Published privacy policy](https://parkinkind.com/privacy.html)
+- [Published support page](https://parkinkind.com/support.html)
+- [Targeted design preview](https://brand-v2-final-review.parkinkind-brand-v2-review.pages.dev/)
 - [Native iPhone source](https://github.com/tanupunjani/pd-bridge-ios)
 
 ## Structure
 
-The root `index.html`, `styles.css`, `privacy.html`, and `support.html` serve the existing production GitHub Pages site. `preview/parkinkind-2026-12-03/` contains the independent redesigned preview (`index.html`, `styles.css`, `landing.js`). `assets/` holds licensed/static brand imagery and actual application screenshots; sample diary entries in screenshots are synthetic. Interactive elements are client-side HTML, CSS and JavaScript. This repository does not host an application backend or receive health observations.
+`preview/parkinkind-brand-v2/` contains the HTML, CSS, JavaScript and assets for the separate review preview. The preview is `noindex` and is deployed to its own Cloudflare Pages project. The root site and the production Cloudflare project are not part of this preview deployment. Website interactions use synthetic example data and do not connect to the app or collect diary records.
 
-## Local review
-
-Open the relevant `index.html` in a browser, or serve the repository with a local static-file server for reliable asset paths and JavaScript. Check the preview at narrow and wide viewports, keyboard navigation, image loading and Reduce Motion. Publication is through GitHub Pages from the default branch; the preview resides at its own path so it does not replace the current site.
+The local `private-evidence/` directory contains the photo and video source register and is excluded from Git and the deployment. Keep that register with the private release evidence; do not publish it as a visitor page. See [the targeted content audit](docs/parkinkind-preview-content-audit.md) for copy and licensing decisions.
 
 ## Publication boundary
 
-The redesigned preview remains pending founder visual approval. Do not replace the root site or rename this repository until the privacy and support URLs have working, independently verified replacements. A future custom domain can point to approved hosting without changing this repository's historical record. Keep any future TestFlight link absent until Apple authorizes external testing.
-
-ParkinKind is an observation journal and appointment-preparation companion. The site must not claim diagnosis, treatment advice, clinical validation, emergency monitoring, current AI analysis, or public App Store availability.
+The redesign remains pending founder visual approval. Do not replace the production website or its Apple-facing privacy and support URLs until the preview is approved and replacement links are verified. The site must not claim diagnosis, treatment advice, clinical validation, automatic emergency monitoring, AI analysis, public App Store availability, or guaranteed notification delivery.

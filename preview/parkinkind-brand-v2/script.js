@@ -23,7 +23,6 @@
     const setMotionLabel = (isPlaying) => {
       motionToggle.hidden = false;
       motionToggle.textContent = isPlaying ? 'Pause moving image' : 'Play moving image';
-      motionToggle.setAttribute('aria-label', isPlaying ? 'Pause background video' : 'Play background video');
     };
     const resetStandby = (video) => {
       video.pause();
@@ -160,28 +159,21 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  // Scroll-linked transform tokens turn the sticky story cards into a layered perspective stack.
+  // A new card takes the reading position while its predecessor recedes.
   const storyCards = [...document.querySelectorAll('.story-stack-list .stack-card')];
   if (!reduced && storyCards.length) {
     let updatePending = false;
     const updateStack = () => {
       updatePending = false;
-      const compact = window.matchMedia('(max-width: 680px)').matches;
-      const stickyTop = compact ? 78 : 94;
-      const topStep = compact ? 5 : 7;
+      const staticLayout = window.matchMedia('(max-width: 820px)').matches;
+      const stickyTop = 94;
       storyCards.forEach((card, index) => {
-        const target = stickyTop + index * topStep;
-        const rect = card.getBoundingClientRect();
-        const range = Math.max(1, Math.min(window.innerHeight * 0.72, target + card.offsetHeight * 0.42) - target);
-        const progress = Math.max(0, Math.min(1, (target + range - rect.top) / range));
-        const depth = storyCards.length - 1 - index;
-        const finalScale = 1 - depth * 0.003;
-        const finalRotateX = -1.7 + index * 0.15;
-        const finalRotateY = index % 2 === 0 ? -0.72 : 0.72;
-        card.style.setProperty('--stack-scale', (1 + (finalScale - 1) * progress).toFixed(3));
-        card.style.setProperty('--stack-rotate-x', `${(finalRotateX * progress).toFixed(2)}deg`);
-        card.style.setProperty('--stack-rotate-y', `${(finalRotateY * progress).toFixed(2)}deg`);
-        card.style.setProperty('--stack-lift', `${(-progress * (4 + index * 1.2)).toFixed(1)}px`);
+        const next = storyCards[index + 1];
+        const start = window.innerHeight * 0.75;
+        const progress = staticLayout || !next ? 0 : Math.max(0, Math.min(1, (start - next.getBoundingClientRect().top) / (start - stickyTop)));
+        card.style.setProperty('--stack-scale', (1 - 0.045 * progress).toFixed(3));
+        card.style.setProperty('--stack-rotate-x', `${(-1.5 * progress).toFixed(2)}deg`);
+        card.style.setProperty('--stack-lift', `${(-12 * progress).toFixed(1)}px`);
       });
     };
     const scheduleStackUpdate = () => {
