@@ -185,3 +185,32 @@
   document.querySelector('.gallery-next')?.addEventListener('click', () => { current = (current + 1) % screens.length; drawGallery(); });
   if (reduced) document.documentElement.classList.add('reduce-motion');
 })();
+
+// Original editorial story: optional, user-controlled and inert for reduced motion.
+(() => {
+  const frame = document.querySelector('#illustrated-frame');
+  const status = document.querySelector('#illustrated-status');
+  const steps = [...document.querySelectorAll('[data-story-step]')];
+  const words = [
+    'A moment can be noticed without turning it into a score.',
+    'Write only the context you want to keep in your own words.',
+    'An optional voice note begins only when you choose to record.',
+    'A family member can help record an observation on the same device.',
+    'Look back at the entries you chose to save, without diagnosis or prediction.',
+    'Choose entries for a factual appointment report.',
+    'Bring the report to a conversation with your healthcare professional.'
+  ];
+  steps.forEach(button => button.addEventListener('click', () => {
+    const index = Number(button.dataset.storyStep);
+    if (!frame || !status || !Number.isInteger(index) || !words[index]) return;
+    frame.dataset.step = String(index);
+    const scene = frame.querySelector('img');
+    if (scene) scene.src = `assets/illustrations/step-${index + 1}.svg`;
+    status.textContent = words[index];
+    steps.forEach(candidate => {
+      const active = candidate === button;
+      candidate.classList.toggle('is-active', active);
+      candidate.setAttribute('aria-pressed', String(active));
+    });
+  }));
+})();

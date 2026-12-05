@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
-  <title id="title">ParkinKind open path mark</title>
-  <desc id="desc">A continuous, open path forming a personal P beside a small sunrise point.</desc>
-  <defs><linearGradient id="path" x1="20" y1="80" x2="84" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#6d3b57"/><stop offset=".54" stop-color="#b76678"/><stop offset="1" stop-color="#e4a17f"/></linearGradient></defs>
-  <path d="M25 81V47c0-16 10-27 27-27h5c16 0 26 10 26 25 0 17-12 24-29 24H46c-9 0-16-3-21-9" fill="none" stroke="url(#path)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="71" cy="29" r="4.3" fill="#e4a17f"/>
-</svg>
