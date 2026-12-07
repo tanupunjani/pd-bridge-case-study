@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="journey-title journey-desc">
+<title id="journey-title">One person's experience, held in a journal</title><desc id="journey-desc">An original illustration of a person at a table with an open journal. Small notes, a voice recording indicator, a supportive companion and an appointment page appear across seven story steps.</desc>
+<defs><linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#b87580"/><stop offset="1" stop-color="#65324f"/></linearGradient></defs>
+<rect x="12" y="12" width="696" height="376" rx="26" fill="#faf4f1"/>
+<ellipse cx="360" cy="340" rx="290" ry="20" fill="#e9d9d8"/>
+<path d="M80 312h565" stroke="#bfa8ad" stroke-width="5" stroke-linecap="round"/>
+<!-- Consistent person: quiet seated pose, no exaggerated symptom motion. -->
+<circle cx="230" cy="126" r="43" fill="#d9aa94"/>
+<path d="M189 128c-5-45 24-65 48-65 29 0 44 18 47 50-21-16-41-19-62-12-8 2-21 15-33 27Z" fill="#30292e"/>
+<path d="M186 189c17-19 77-22 99 5l30 122H161l25-127Z" fill="url(#shirt)"/>
+<path d="M273 210c18 23 28 47 50 63" fill="none" stroke="#d9aa94" stroke-width="20" stroke-linecap="round"/>
+<circle cx="323" cy="273" r="13" fill="#d9aa94"/>
+<path d="M187 215c-16 21-28 44-23 67" fill="none" stroke="#d9aa94" stroke-width="18" stroke-linecap="round"/>
+<circle cx="164" cy="282" r="11" fill="#d9aa94"/>
+<!-- The approved product mark is not altered; this is a separate editorial illustration. -->
+<path d="M348 266q70-25 140 1v67q-70-25-140 0Z" fill="#fff" stroke="#65324f" stroke-width="4"/>
+<path d="M488 266q70-25 140 1v67q-70-25-140 0Z" fill="#fff" stroke="#65324f" stroke-width="4"/>
+<path d="M488 266v68" stroke="#65324f" stroke-width="4"/>
+<path d="M370 290h86m-86 17h69m73-17h85m-85 17h66" stroke="#b87580" stroke-width="3" stroke-linecap="round"/>
+<circle cx="392" cy="205" r="9" fill="#b87580"/>
+<circle cx="438" cy="191" r="7" fill="#e4a17f"/>
+<circle cx="475" cy="210" r="8" fill="#65324f"/>
+<path d="M392 205q20-22 46-14t37 19" stroke="#b87580" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="545" y="90" width="116" height="160" rx="8" fill="#fff" stroke="#b87580" stroke-width="3"/><path d="M564 120h78m-78 22h58m-58 22h69m-69 22h50m-50 22h62" stroke="#d0b7bd" stroke-width="4" stroke-linecap="round"/><circle cx="636" cy="207" r="9" fill="#e4a17f"/></svg>
