@@ -69,3 +69,52 @@ The tiny SVG graph dots are now decorative for assistive technology; the same sa
 ## Content research used
 
 The copy audit applies scannable section headings, concise objective copy, and direct answers near the point of need, informed by [NN/G’s web-writing research](https://www.nngroup.com/articles/how-users-read-on-the-web/) and [concise writing guidance](https://www.nngroup.com/articles/be-succinct-writing-for-the-web/). The Canadian plain-language standard frames clarity as helping the intended audience find, understand and use information ([Accessibility Standards Canada](https://accessible.canada.ca/standards-and-technical-guides/standards-and-technical-guides-database/can-asc-312025-plain-language?mode=full-html)). The feature stories start from the visitor’s practical progress—remember an observation, keep a user-entered routine in view, review saved entries and prepare a conversation—consistent with the Jobs-to-be-Done lens ([Harvard Business Review](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done?version=published)). These sources informed this copy review; they are not product validation research.
+
+
+## Final production-readiness check — 7 December 2026
+
+This section supersedes the older Lighthouse numbers above. It records fresh tests of the deployed review preview, not the production-site redesign.
+
+### Performance and LCP
+
+Fresh Lighthouse 13.7.0 runs against `https://brand-v2-final-review.parkinkind-brand-v2-review.pages.dev/` used Chrome 158 headless on 7 December 2026. The mobile run used Lighthouse's Moto G Power (2022), Android 11 simulation; desktop used the Lighthouse desktop preset.
+
+| Run | Performance | Accessibility (automated) | Best Practices | SEO | FCP | LCP | Speed Index | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile emulation | 100 | 100 | 100 | 69 | 0.9 s | 1.8 s | 1.1 s | 0 ms | 0.025 |
+| Desktop | 100 | 100 | 100 | 69 | 0.3 s | 0.4 s | 0.4 s | 0 ms | 0.001 |
+
+In both fresh reports, the LCP element was `img.hero-still` using `assets/photos/journal-elder.jpg`; the request is discoverable in the initial HTML and marked `fetchpriority="high"`. Its local source size is 171,725 bytes. Both performance results exceed the stated score and LCP targets in these lab conditions. They are synthetic lab results, not field-user measurements.
+
+The hero video is still requested during initial page load in the deployed preview; the mobile Lighthouse network log transferred about 1.09 MB for the first clip. Thus, the requested deferral of nonessential video is **not complete**. A local deferral experiment was not accepted because its mobile run scored 87 with 4.1 s LCP; that experiment was discarded and never deployed. Keep the existing live preview unchanged until a deferral approach is measured successfully.
+
+The SEO score of 69 is expected for this review environment: its `noindex,nofollow` directive makes the page non-crawlable. The preview should remain noindex. Do not interpret this score as a production SEO result.
+
+### Accessibility and browser checks
+
+- Prior automated axe scans found no detected WCAG A/AA rule violations on Home, Features, Privacy, and Support at 320, 390, and 1440 CSS px. Lighthouse accessibility scored 100 on both fresh runs. Neither result establishes WCAG 2.2 AA conformance.
+- Earlier responsive checks covered 320, 390, 768, 1024, and 1440 CSS px; no page-level horizontal overflow or broken-image issue was found. A 200% root text-size check at 1024 px showed no page-level overflow.
+- Reduced-motion emulation pauses and hides the hero video and retains the still image. Previously checked keyboard interactions include the folder tabs, graph period and sample-point controls, gallery navigation, and hotspot dialog.
+- Safari/WebKit was exercised in Safari 26.6.2 on macOS 26.7.1, including responsive-width checks. This was Mac Safari, not Mobile Safari on an iPhone. Spoken VoiceOver navigation has not been verified.
+- Manual contrast review over every moving-video frame, complete keyboard focus order through all six stacking cards, and a full manual WCAG 2.2 AA review remain outstanding. No conformance claim is made.
+
+### Copy, photography, and live pages
+
+The Home, Features, preview Privacy, and preview Support copy was reviewed against the current V1 description. It identifies a personal Parkinson's observation journal and appointment-preparation tool, describes local encrypted storage and user-directed exports, distinguishes synthetic examples, and avoids diagnostic, treatment, emergency-monitoring, clinical-validation, AI, or public-availability claims. The preview Privacy and Support pages link to the existing published pages.
+
+The production URLs `https://parkinkind.com/`, `/privacy.html`, `/support.html`, `/robots.txt`, and `/sitemap.xml` returned successful responses in the latest check. The production homepage has a canonical URL and Open Graph image metadata. It remains the existing production site and was not changed. The V2 preview stays noindex and canonicalizes to its review host. Its homepage has social metadata and the approved logo favicon; `features.html` lacks a canonical URL, there is no V2 preview sitemap, and no structured-data block was found in the V2 pages. Production-specific metadata for a future V2 deployment is therefore still pending approval.
+
+Pexels sources and usage notes remain in the private licensing register. The contextual review avoids depicting identifiable stock models as ParkinKind users, Parkinson's patients, or endorsers. It does not establish individual model releases or permissions beyond the stated Pexels license; owner review of those rights remains necessary before production use.
+
+The obsolete, unreferenced local video `assets/video/journaling-at-home-7260651.mp4` has been removed from the working tree (2.39 MB). The deployed preview still returns that video URL successfully. A retired photo URL returns the site fallback HTML rather than an image. The video removal is not effective on the public preview until a later preview deployment or cache purge; production was not touched. Current video sources are approximately 1.0, 1.7, and 2.0 MB.
+
+### Remaining before V2 production publication
+
+1. Complete manual contrast review across video frames, full keyboard focus testing, and spoken VoiceOver on Mobile Safari or a real iPhone.
+2. Resolve video deferral while retaining the current poster LCP and measuring at or below the target on mobile.
+3. Confirm the applicable photo and model permissions for the final production context.
+4. Prepare the production-host canonical URLs, sitemap, robots policy, social metadata, and structured data; remove noindex only on the approved public deployment.
+5. Remove the stale preview video asset during a subsequent preview deployment and verify the retired URL no longer serves it.
+6. Prepare the missing LinkedIn company-cover banner. The approved logo, favicon, and 1200×630 social-preview image already exist; no LinkedIn profile or post was changed.
+
+No V2 redesign or production deployment was made during this check.
