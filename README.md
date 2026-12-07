@@ -1,23 +1,32 @@
-# ParkinKind website
+# ParkinKind — Product Website and Engineering Documentation
 
-This repository hosts ParkinKind's current product and engineering site, its published privacy and support pages, and a separate preview of the next visual design. The repository's historical `pd-bridge-case-study` name and GitHub Pages path remain in use to keep Apple-facing links working. ParkinKind is the consumer product name.
+ParkinKind is an independent iPhone observation journal and appointment-preparation tool for people living with Parkinson’s and those who support them.
 
-- [Current site](https://tanupunjani.github.io/pd-bridge-case-study/)
-- [Current privacy policy](https://tanupunjani.github.io/pd-bridge-case-study/privacy.html)
-- [Current support page](https://tanupunjani.github.io/pd-bridge-case-study/support.html)
-- [Redesigned preview for review](https://tanupunjani.github.io/pd-bridge-case-study/preview/parkinkind-2026-12-03/)
-- [Native iPhone source](https://github.com/tanupunjani/pd-bridge-ios)
+**Official website:** [parkinkind.com](https://parkinkind.com/)
 
-## Structure
+## Product links
 
-The root `index.html`, `styles.css`, `privacy.html`, and `support.html` serve the existing production GitHub Pages site. `preview/parkinkind-2026-12-03/` contains the independent redesigned preview (`index.html`, `styles.css`, `landing.js`). `assets/` holds licensed/static brand imagery and actual application screenshots; sample diary entries in screenshots are synthetic. Interactive elements are client-side HTML, CSS and JavaScript. This repository does not host an application backend or receive health observations.
+- [Official website](https://parkinkind.com/)
+- [Privacy policy](https://parkinkind.com/privacy.html)
+- [Support](https://parkinkind.com/support.html)
+- [Native iOS source](https://github.com/tanupunjani/parkinkind-ios)
+- [Founder’s GitHub profile](https://github.com/tanupunjani)
 
-## Local review
+ParkinKind 1.0.0 build 1 passed external TestFlight Beta App Review and is available through a limited TestFlight beta. It is not a public App Store release. No TestFlight invitation link is published in this repository. Individual-account eligibility and privacy-policy questions remain under review.
 
-Open the relevant `index.html` in a browser, or serve the repository with a local static-file server for reliable asset paths and JavaScript. Check the preview at narrow and wide viewports, keyboard navigation, image loading and Reduce Motion. Publication is through GitHub Pages from the default branch; the preview resides at its own path so it does not replace the current site.
+## About the application
 
-## Publication boundary
+The native iOS application supports voluntary written observations, optional local voice notes, user-entered medication routines and reminders, sleep and mood entries, descriptive summaries, caregiver-assisted entries on the same device, and user-selected appointment reports. Records are encrypted in a local iPhone vault. The app does not diagnose, recommend treatment or medication doses, detect falls automatically, monitor emergencies, or provide emergency response.
 
-The redesigned preview remains pending founder visual approval. Do not replace the root site or rename this repository until the privacy and support URLs have working, independently verified replacements. A future custom domain can point to approved hosting without changing this repository's historical record. Keep any future TestFlight link absent until Apple authorizes external testing.
+The separate website demonstration uses predefined fictional examples. It is not the native iPhone app and does not request health information, microphone access, an account, or backend storage.
 
-ParkinKind is an observation journal and appointment-preparation companion. The site must not claim diagnosis, treatment advice, clinical validation, emergency monitoring, current AI analysis, or public App Store availability.
+## This repository
+
+This repository retains the historical pd-bridge-case-study name and GitHub Pages materials. Its root site, legacy privacy and support pages, and dated design-review snapshots are historical web assets; they are not the source of the current official website. The current website is served on the parkinkind.com domain. Existing GitHub Pages privacy and support routes are retained for continuity.
+
+- index.html and styles.css contain the historical site.
+- privacy.html and support.html are retained legacy policy and support pages.
+- preview/ contains earlier review snapshots; use parkinkind.com for the current site.
+- assets/ contains historical brand and product imagery. Screenshot records are synthetic where identified.
+
+The site and application are separate: the product website does not receive or host application diary entries. Product descriptions must not imply clinical validation, regulatory approval, diagnosis, treatment advice, or public App Store availability.
