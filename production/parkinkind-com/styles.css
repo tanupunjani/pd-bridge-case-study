@@ -339,3 +339,6 @@ body{font-size:17px;line-height:1.64}h1,h2,h3{letter-spacing:-.025em}h1 em,h2 em
   .gallery-prev{grid-column:1;justify-self:end}
   .gallery-next{grid-column:2;justify-self:start}
 }
+@media (max-width: 360px) {
+  .cinema-caption { bottom: 68px; }
+}
