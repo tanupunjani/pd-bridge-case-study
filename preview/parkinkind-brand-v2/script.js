@@ -246,15 +246,13 @@
     points.forEach((point) => {
       const circle = document.createElementNS(svgNS, 'circle');
       circle.setAttribute('cx', point.x.toFixed(1)); circle.setAttribute('cy', point.y.toFixed(1)); circle.setAttribute('r', '6');
-      circle.setAttribute('class', 'chart-point'); circle.setAttribute('tabindex', '0'); circle.setAttribute('role', 'button');
-      circle.setAttribute('aria-label', `Synthetic example: ${point.value} entries for ${point.label}`);
+      circle.setAttribute('class', 'chart-point'); circle.setAttribute('aria-hidden', 'true');
       const describe = () => { if (graphStatus) graphStatus.textContent = `Synthetic example: ${point.value} observations recorded on ${point.label}. Not user data or a health measurement.`; };
       circle.addEventListener('click', describe);
-      circle.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); describe(); } });
       graphDots.append(circle);
       if (graphDataList) {
         const entry = document.createElement('button'); entry.type = 'button'; entry.className = 'chart-data-button';
-        entry.setAttribute('aria-label', `Synthetic example: ${point.value} entries for ${point.label}`);
+        entry.setAttribute('aria-describedby', 'chart-description');
         const day = document.createElement('span'); day.textContent = point.label;
         const value = document.createElement('strong'); value.textContent = String(point.value);
         entry.append(day, value); entry.addEventListener('click', describe); graphDataList.append(entry);
@@ -264,8 +262,8 @@
       const label = document.createElement('span'); label.textContent = point.label; return label;
     }));
     if (graphTitle) graphTitle.textContent = data.title;
-    graph.setAttribute('aria-label', `Illustrative synthetic sample chart: ${data.title.toLowerCase()}. Select a point to read a count.`);
-    if (graphStatus) graphStatus.textContent = `Showing a ${data.range}. Select a point to read its example count.`;
+    graph.setAttribute('aria-label', `Illustrative synthetic sample chart: ${data.title.toLowerCase()}. Select a sample day below to read a count.`);
+    if (graphStatus) graphStatus.textContent = `Showing a ${data.range}. Select a sample day below to read its example count.`;
   };
   if (graph) {
     plot(graphData.week);

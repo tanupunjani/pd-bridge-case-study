@@ -331,3 +331,11 @@ body{font-size:17px;line-height:1.64}h1,h2,h3{letter-spacing:-.025em}h1 em,h2 em
 @media(min-width:821px){.intro-editorial h2{font-size:clamp(1.8rem,5vw,5.2rem)}}
 .folder-tab-hint{display:none}
 @media(max-width:820px){.folder-tab-hint{display:block;margin:0 5px 15px;color:#46353f;font-size:.84rem;font-weight:650}}
+.site-footer nav a,.footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}
+@media(max-width:460px){
+  .perspective-gallery{grid-template-columns:1fr 1fr;gap:14px 8px}
+  .perspective-stage{grid-column:1/-1;grid-row:1;min-height:360px}
+  .gallery-prev,.gallery-next{grid-row:2;width:48px;height:48px}
+  .gallery-prev{grid-column:1;justify-self:end}
+  .gallery-next{grid-column:2;justify-self:start}
+}
