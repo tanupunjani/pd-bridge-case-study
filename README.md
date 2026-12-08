@@ -3,6 +3,7 @@
 This checkout contains the reviewed ParkinKind production site and its separate design preview. ParkinKind is the consumer product name. The historical repository name remains unchanged so existing links continue to work.
 
 - [Current website](https://parkinkind.com/)
+- [Official LinkedIn Company Page](https://www.linkedin.com/company/parkinkind/)
 - [Published privacy policy](https://parkinkind.com/privacy)
 - [Published support page](https://parkinkind.com/support)
 - [Interactive browser demonstration](https://parkinkind.com/demo/)
