@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#fff9f7">
+  <meta name="description" content="Explore a fictional, interactive browser demonstration of ParkinKind. Sample entries are predefined; nothing is saved or sent.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ParkinKind — Interactive demonstration">
+  <meta property="og:description" content="Explore a fictional, interactive browser demonstration of ParkinKind. This is separate from the native iPhone application.">
+  <meta property="og:url" content="https://multilingual-storytelling.parkinkind.pages.dev/demo/">
+  <meta property="og:image" content="https://parkinkind.com/demo/assets/parkinkind-approved-logo.png">
+  <title>ParkinKind — Interactive demonstration</title>
+  <link rel="icon" type="image/svg+xml" href="assets/parkinkind-mark.svg">
+  <link rel="preload" href="assets/parkinsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo-main">Skip to demonstration</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ParkinKind demonstration home">
+      <img src="assets/parkinkind-mark.svg" width="48" height="48" alt="">
+      <span>ParkinKind<small>Your journey. Your pace.</small></span>
+    </a>
+    <div class="demo-pill"><span aria-hidden="true"></span> Interactive product demonstration</div>
+  </header>
+
+  <main id="demo-main" class="demo-shell">
+    <section class="intro" aria-labelledby="demo-title">
+      <div>
+        <p class="eyebrow">A guided look · about 3 minutes</p>
+        <h1 id="demo-title">A little more room<br><em>to remember.</em></h1>
+        <p class="intro-copy">Explore a sample day in ParkinKind, a personal observation journal for people living with Parkinson’s and the people who support them.</p>
+      </div>
+      <aside class="fiction-note" aria-label="Important demonstration information">
+        <span class="note-mark" aria-hidden="true">i</span>
+        <p><strong>Fictional examples only.</strong><br>This is a web demonstration, not the native iPhone app. Nothing you tap is saved or sent. No microphone, account or health data is used.</p>
+      </aside>
+    </section>
+
+    <section class="device" aria-label="Interactive ParkinKind sample application">
+      <div class="device-topline">
+        <div><span class="status-dot" aria-hidden="true"></span><span>Sample day · Tuesday</span></div>
+        <button class="reset-button" type="button" id="reset-demo">Reset demo</button>
+      </div>
+      <div class="app-frame">
+        <nav class="tabs" role="tablist" aria-label="Demonstration screens">
+          <button id="tab-home" type="button" role="tab" aria-controls="view-home" aria-selected="true" data-view="home"><span aria-hidden="true">⌂</span>Home</button>
+          <button id="tab-track" type="button" role="tab" aria-controls="view-track" aria-selected="false" data-view="track" tabindex="-1"><span aria-hidden="true">＋</span>Track</button>
+          <button id="tab-insights" type="button" role="tab" aria-controls="view-insights" aria-selected="false" data-view="insights" tabindex="-1"><span aria-hidden="true">⌁</span>Insights</button>
+          <button id="tab-visits" type="button" role="tab" aria-controls="view-visits" aria-selected="false" data-view="visits" tabindex="-1"><span aria-hidden="true">▤</span>Visits</button>
+        </nav>
+
+        <div class="view-wrap">
+          <section class="screen is-current" id="view-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+            <div class="screen-heading"><p class="eyebrow">Tuesday · sample profile</p><h2>What would you like<br>to do today?</h2><p>Choose what feels useful. There is no required daily score.</p></div>
+            <div class="home-grid">
+              <button class="action-card rose-card" type="button" data-go="track"><span class="action-icon" aria-hidden="true">✎</span><span><strong>Write an observation</strong><small>Keep a moment in your own words</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="action-card peach-card" type="button" data-go="medication"><span class="action-icon" aria-hidden="true">◷</span><span><strong>View a routine</strong><small>See a user-entered sample schedule</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="action-card lilac-card" type="button" data-go="caregiver"><span class="action-icon" aria-hidden="true">♡</span><span><strong>Add with support</strong><small>See how author attribution works</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="action-card cream-card" type="button" data-go="visits"><span class="action-icon" aria-hidden="true">▤</span><span><strong>Prepare for a visit</strong><small>Review selected sample details</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <div class="recent-head"><h3>Recent moments</h3><button class="text-button" type="button" data-go="track">See sample entries</button></div>
+            <article class="moment-row"><span class="moment-dot dot-rose" aria-hidden="true"></span><div><strong>Morning walk</strong><small>Movement · 9:20 AM · Written by Alex</small></div><span class="entry-label">Sample</span></article>
+            <article class="moment-row"><span class="moment-dot dot-plum" aria-hidden="true"></span><div><strong>A quieter night</strong><small>Sleep · 7:15 AM · Written by Alex</small></div><span class="entry-label">Sample</span></article>
+            <div class="voice-example"><div class="voice-symbol" aria-hidden="true">▮</div><div><strong>Voice note example</strong><small>Predefined sample · microphone not accessed</small></div><div class="waveform" role="img" aria-label="Illustrative waveform, not an audio recording"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </section>
+
+          <section class="screen" id="view-track" role="tabpanel" aria-labelledby="tab-track" tabindex="0" hidden>
+            <div class="screen-heading"><p class="eyebrow">Track · sample entries</p><h2>Keep what<br>matters to you.</h2><p>These fictional moments are examples, not real observations.</p></div>
+
+            <section class="demo-language-card" aria-labelledby="demo-language-heading">
+              <div class="demo-language-head"><div><span class="eyebrow">Written wording</span><h3 id="demo-language-heading">One fixed note, four scripts</h3></div><span class="entry-label">Illustrative only</span></div>
+              <div class="demo-language-choices" role="group" aria-label="Choose an illustrative language sample">
+                <button type="button" class="is-selected" data-demo-language="en" aria-pressed="true">English</button>
+                <button type="button" data-demo-language="gu" lang="gu" aria-label="Show Gujarati example" aria-pressed="false">ગુજરાતી</button>
+                <button type="button" data-demo-language="hi" lang="hi" aria-label="Show Hindi example" aria-pressed="false">हिन्दी</button>
+                <button type="button" data-demo-language="ur" lang="ur" dir="rtl" aria-label="Show Urdu example" aria-pressed="false">اردو</button>
+              </div>
+              <blockquote class="demo-language-entry" id="demo-language-entry" lang="en" dir="ltr" aria-live="polite" aria-atomic="true">After lunch, my steps felt slower when I turned toward the hall.</blockquote>
+              <p class="demo-language-note">These fixed examples are not real entries or testimonials. Gujarati, Hindi, and Urdu wording has not been reviewed by fluent speakers. The demo does not collect, translate, or save text.</p>
+            </section>
+            <div class="sample-control"><div><strong>Who is writing?</strong><small>Attribution appears with each entry.</small></div><div class="segmented" role="group" aria-label="Sample entry author"><button type="button" class="is-selected" data-author="Alex" aria-pressed="true">Alex</button><button type="button" data-author="Sam" aria-pressed="false">Sam · supporter</button></div></div>
+            <button class="primary-button" type="button" id="add-observation"><span aria-hidden="true">＋</span> Add a sample observation</button>
+            <p class="inline-status" id="track-status" aria-live="polite"></p>
+            <div class="entry-list" id="entry-list">
+              <article class="entry-card"><div class="entry-meta"><span>Movement</span><span>9:20 AM</span></div><h3>Morning walk</h3><p>Walked around the garden with a friend. Took a short rest on the way back.</p><footer><span>Written by Alex</span><span class="entry-label">Sample</span></footer></article>
+              <article class="entry-card"><div class="entry-meta"><span>Sleep</span><span>7:15 AM</span></div><h3>A quieter night</h3><p>Woke once and felt rested enough for the morning.</p><footer><span>Written by Alex</span><span class="entry-label">Sample</span></footer></article>
+              <article class="entry-card caregiver-entry"><div class="entry-meta"><span>Caregiver observation</span><span>Yesterday · 6:10 PM</span></div><h3>Tea together</h3><p>We paused for tea after getting home. Alex said the conversation helped.</p><footer><span>Written by Sam · supporter</span><span class="entry-label">Sample</span></footer></article>
+            </div>
+            <div class="disclaimer">Personal observations can be reviewed with a healthcare professional. This demonstration does not provide diagnosis or treatment advice.</div>
+          </section>
+
+          <section class="screen" id="view-medication" role="tabpanel" aria-labelledby="tab-home" tabindex="0" hidden>
+            <div class="screen-heading"><p class="eyebrow">Medication routines · sample</p><h2>Your schedule,<br>entered by you.</h2><p>This is a fictional organizer example—not a suggested routine or dose.</p></div>
+            <div class="routine-note"><span aria-hidden="true">◷</span><p><strong>User-entered sample</strong><br>ParkinKind does not calculate or recommend medication or dose schedules.</p></div>
+            <article class="med-card"><div class="med-time"><strong>8:00</strong><small>AM</small></div><div class="med-info"><span class="entry-label">Sample routine</span><h3>Morning routine</h3><p>Medication name and dose text entered by the user</p><span class="dose-state" id="dose-state">Not recorded</span></div></article>
+            <div class="med-actions" role="group" aria-label="Sample medication actions"><button type="button" class="outline-button" data-dose="taken">Taken</button><button type="button" class="outline-button" data-dose="snoozed">Snooze</button><button type="button" class="outline-button" data-dose="skipped">Skip</button></div>
+            <p class="inline-status" id="dose-status" aria-live="polite"></p>
+            <div class="disclaimer">A reminder may not arrive on time or at all. Follow the instructions from your healthcare professional and medication packaging.</div>
+          </section>
+
+          <section class="screen" id="view-caregiver" role="tabpanel" aria-labelledby="tab-track" tabindex="0" hidden>
+            <div class="screen-heading"><p class="eyebrow">Caregiver-assisted journaling</p><h2>Make room<br>for each voice.</h2><p>On one device, a supporter can help record a moment with the person's permission.</p></div>
+            <div class="connection-card"><div class="connection-portrait" aria-hidden="true">A<span>S</span></div><div><span class="eyebrow">Fictional example</span><h3>A shared moment</h3><p>“We made lunch together, then took a quiet break.”</p><small>Recorded by Sam · supporter · with Alex's permission</small></div></div>
+            <div class="attribution-note"><span aria-hidden="true">♡</span><p><strong>Clear attribution matters.</strong><br>The sample entry shows who wrote it. This demo has no real people, account or shared storage.</p></div>
+            <button class="primary-button" type="button" data-go="track">See sample history</button>
+          </section>
+
+          <section class="screen" id="view-insights" role="tabpanel" aria-labelledby="tab-insights" tabindex="0" hidden>
+            <div class="screen-heading"><p class="eyebrow">Insights · descriptive only</p><h2>Your notes,<br>over time.</h2><p>A simple view of sample entries. It does not infer cause, risk or progression.</p></div>
+            <div class="segmented chart-range" role="group" aria-label="Graph sample period"><button class="is-selected" type="button" data-range="week" aria-pressed="true">Week</button><button type="button" data-range="month" aria-pressed="false">Month</button></div>
+            <div class="chart-card"><div class="chart-title"><div><span class="eyebrow">Sample observations</span><h3 id="chart-title">This week</h3></div><span class="entry-label">Fictional</span></div>
+              <div class="chart" role="img" aria-labelledby="chart-title chart-description"><svg viewBox="0 0 600 210" preserveAspectRatio="none" aria-hidden="true"><path class="gridline" d="M35 25H585M35 75H585M35 125H585M35 175H585"/><path class="chart-fill" id="chart-fill" d="M40 153 C90 137 108 99 135 112 S198 159 230 136 S295 79 330 95 S385 128 420 104 S490 60 535 75 S565 97 580 67 L580 180 L40 180Z"/><path class="chart-line" id="chart-line" d="M40 153 C90 137 108 99 135 112 S198 159 230 136 S295 79 330 95 S385 128 420 104 S490 60 535 75 S565 97 580 67"/><g class="chart-dots"><circle cx="40" cy="153" r="5"/><circle cx="135" cy="112" r="5"/><circle cx="230" cy="136" r="5"/><circle cx="330" cy="95" r="5"/><circle cx="420" cy="104" r="5"/><circle cx="535" cy="75" r="5"/><circle cx="580" cy="67" r="5"/></g></svg><div class="chart-labels" id="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+              <p class="chart-description" id="chart-description">Sample entries recorded by day: Monday 1, Tuesday 3, Wednesday 2, Thursday 4, Friday 3, Saturday 5, Sunday 6. Counts describe entries only.</p>
+            </div>
+            <div class="disclaimer">These summaries do not assess symptoms, medication effects or health status. Nothing is generated from a real person's data.</div>
+          </section>
+
+          <section class="screen" id="view-visits" role="tabpanel" aria-labelledby="tab-visits" tabindex="0" hidden>
+            <div class="screen-heading"><p class="eyebrow">Visits · sample report</p><h2>Bring the details<br>you choose.</h2><p>Select which fictional notes appear in a concise visit summary.</p></div>
+            <div class="visit-meta"><div><span class="eyebrow">Next visit · sample</span><strong>Thursday, 10:30 AM</strong></div><span class="calendar-icon" aria-hidden="true">▦</span></div>
+            <div class="selection-list" id="selection-list">
+              <label class="selection-row"><input type="checkbox" checked data-record="Morning walk"><span><strong>Morning walk</strong><small>Movement · Written by Alex</small></span><span class="entry-label">Sample</span></label>
+              <label class="selection-row"><input type="checkbox" checked data-record="A quieter night"><span><strong>A quieter night</strong><small>Sleep · Written by Alex</small></span><span class="entry-label">Sample</span></label>
+              <label class="selection-row"><input type="checkbox" data-record="Tea together"><span><strong>Tea together</strong><small>Caregiver observation · Written by Sam</small></span><span class="entry-label">Sample</span></label>
+            </div>
+            <p class="inline-status" id="report-count" aria-live="polite">2 sample notes selected</p>
+            <button class="primary-button" type="button" id="open-report">Review sample report <span aria-hidden="true">↗</span></button>
+            <p class="privacy-note">A personal report is prepared from entries you select. This web demonstration does not create a file.</p>
+          </section>
+        </div>
+      </div>
+      <p class="device-footnote"><span aria-hidden="true">✦</span> This is a guided web demo. The native app is a separate iPhone experience.</p>
+    </section>
+
+    <section class="native-film" id="native-app" aria-labelledby="native-film-title">
+      <div class="native-film-copy">
+        <p class="eyebrow">A separate iPhone experience</p>
+        <h2 id="native-film-title">See ParkinKind on iPhone.</h2>
+        <p>This 60-second screen recording shows the native iPhone application. It is separate from the interactive browser demonstration above. The visible entries are synthetic examples.</p>
+      </div>
+      <figure class="native-film-frame">
+        <video controls playsinline preload="metadata" poster="assets/parkinkind-native-app-poster.jpg" aria-describedby="native-film-description">
+          <source src="assets/parkinkind-native-app-60s.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/parkinkind-native-app-60s.mp4">Open the 60-second native app recording.</a>
+        </video>
+        <figcaption id="native-film-description">Silent screen recording: Home, Track, a fictional observation, medication routine, descriptive Insights, Visits and appointment-report preparation. It does not show a real person or real health record.</figcaption>
+      </figure>
+      <a class="text-button" href="assets/parkinkind-native-app-60s.mp4" download>Download the 60-second recording</a>
+    </section>
+
+    <section class="beta-interest" id="beta-interest" aria-labelledby="beta-interest-title">
+      <div>
+        <p class="eyebrow">Future usability testing</p>
+        <h2 id="beta-interest-title">Hear when a beta opportunity opens.</h2>
+        <p>If you would like to hear about future ParkinKind usability testing, you can email the team. This is only an expression of interest; availability is not guaranteed.</p>
+        <p class="interest-privacy">Please include only your contact details and interest. Do not send health information, observations, medication details, or recordings.</p>
+      </div>
+      <a class="primary-button interest-button" href="mailto:hello@parkinkind.com?subject=ParkinKind%20future%20beta%20interest&amp;body=I%27d%20like%20to%20hear%20about%20future%20ParkinKind%20usability%20testing.%20Please%20contact%20me%20at%20this%20email%20address.%20I%20will%20not%20include%20health%20information.">Email to register interest <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <dialog class="report-dialog" id="report-dialog" aria-labelledby="report-heading">
+    <div class="dialog-top"><span class="eyebrow">Fictional sample · appointment preparation</span><button type="button" id="close-report" class="close-button" aria-label="Close sample report">×</button></div>
+    <h2 id="report-heading">Visit notes</h2><p class="report-subhead">Prepared for a sample appointment · Thursday at 10:30 AM</p>
+    <div id="report-content" class="report-content"></div>
+    <p class="disclaimer">A factual summary of selected entries. It is not medical advice or a clinical assessment.</p>
+    <button type="button" class="primary-button" id="done-report">Done</button>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite" id="toast"></div>
+
+  <footer class="demo-footer"><p>ParkinKind · Your journey. Your pace.</p><span>Fictional demonstration · nothing is saved or sent</span><a href="https://parkinkind.com/privacy.html">Privacy information ↗</a><a href="https://parkinkind.com/support.html">Support ↗</a><a href="/demo/product-card/">Digital product card ↗</a></footer>
+</body>
+</html>

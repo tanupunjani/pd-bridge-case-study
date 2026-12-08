@@ -20,6 +20,12 @@ The native iOS application supports voluntary written observations, optional loc
 
 The separate website demonstration uses predefined fictional examples. It is not the native iPhone app and does not request health information, microphone access, an account, or backend storage.
 
+## Multilingual storytelling review
+
+The no-index review preview at [multilingual-storytelling.parkinkind.pages.dev](https://multilingual-storytelling.parkinkind.pages.dev/) presents illustrative English, Gujarati, Hindi, and Urdu journal text. Non-English sample copy is not fluent-reviewed and must not be presented as translation quality evidence. This preview is not production and should not be indexed.
+
+The native app accepts Unicode journal text, including Gujarati, Hindi, and Urdu. Its interface localization is partial and draft-quality; Urdu layout support does not mean the whole interface has been translated. Voice-note language tags describe the original audio only. The app does not automatically recognize speech, transcribe, translate, or provide multilingual AI.
+
 ## This repository
 
 This repository retains the historical pd-bridge-case-study name and GitHub Pages materials. Its root site, legacy privacy and support pages, and dated design-review snapshots are historical web assets; they are not the source of the current official website. The current website is served on the parkinkind.com domain. Existing GitHub Pages privacy and support routes are retained for continuity.
